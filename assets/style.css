@@ -1416,3 +1416,50 @@ body{
 .bc-ind-title .bc-brand-logo{width:56px;height:56px}
 @media(max-width:760px){.bc-ind-title .bc-brand-logo{width:44px;height:44px;border-radius:12px}}
 .bc-brand[id]{scroll-margin-top:84px}
+
+
+/* ═══ THE ART: Shayef Amal case study (the-art.html) ═══ */
+.art-hero{display:grid;grid-template-columns:16fr 9fr;gap:24px;align-items:start;margin:8px 0 10px}
+.art-hero-cover{border-radius:var(--r);overflow:hidden;aspect-ratio:1/1;background:var(--surface)}
+.art-hero-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.art-hero-video{border-radius:var(--r);overflow:hidden;aspect-ratio:9/16;background:var(--surface)}
+.art-hero-video video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.art-hero-cap{display:grid;grid-template-columns:16fr 9fr;gap:24px;font-size:12px;color:var(--secondary);margin-bottom:8px}
+.art-stats{grid-template-columns:repeat(4,1fr)}
+.art-songs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 22px;margin-top:28px}
+.art-song-img{aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:var(--surface);transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s}
+.art-song-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.art-song-ar{margin-top:14px;font-size:24px;font-weight:700;line-height:1.3;color:var(--text);text-align:left}
+.art-song-en{margin-top:2px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--secondary)}
+.art-song-d{margin-top:8px;font-size:13px;line-height:1.6;color:var(--secondary)}
+@media (hover:hover){
+  .art-song:hover .art-song-img{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 20px 40px rgba(0,0,0,.6)}
+  .art-song:hover .art-song-img img{transform:scale(1.04)}
+}
+.art-steps{margin-top:4px}
+.art-step{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--border)}
+.art-step:last-child{border-bottom:none}
+.art-step-n{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--secondary);padding-top:5px}
+.art-step-t{font-size:20px;font-weight:600;letter-spacing:-.3px;color:var(--text);margin-bottom:6px}
+.art-step-d{font-size:15px;line-height:1.65;color:var(--secondary);max-width:64ch}
+.art-listen{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:760px){
+  .art-hero{grid-template-columns:1fr}
+  .art-hero-cap{display:none}
+  .art-hero-video{max-width:340px;margin:0 auto;width:100%}
+  .art-stats{grid-template-columns:repeat(2,1fr)}
+  .art-stats .dsf-stat:nth-child(2){border-right:none}
+  .art-stats .dsf-stat:nth-child(-n+2){border-bottom:1px solid var(--border)}
+  .art-songs{grid-template-columns:repeat(2,1fr);gap:22px 14px}
+  .art-song-ar{font-size:20px}
+  .art-step{grid-template-columns:44px 1fr;gap:12px}
+}
+
+.art-credits{margin-top:22px}
+.art-credit-role{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--secondary);padding-bottom:6px}
+.art-credit-row{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:18px 0;border-bottom:1px solid var(--border)}
+.art-credit-row:last-child{border-bottom:none}
+.art-credit-name{font-size:20px;font-weight:600;letter-spacing:-.3px;color:var(--text);white-space:nowrap}
+.art-credit-songs{font-size:14px;line-height:1.6;color:var(--secondary);text-align:right}
+@media(max-width:760px){.art-credit-row{flex-direction:column;gap:4px}.art-credit-songs{text-align:left}}
+.art-credit-role:not(:first-child){margin-top:30px}
