@@ -1420,13 +1420,18 @@ body{
 
 /* ═══ THE ART: Shayef Amal case study (the-art.html) ═══ */
 .art-hero{display:grid;grid-template-columns:16fr 9fr;gap:24px;align-items:start;margin:8px 0 10px}
-.art-hero-cover{border-radius:var(--r);overflow:hidden;aspect-ratio:1/1;background:var(--surface)}
-.art-hero-cover img{width:100%;height:100%;object-fit:cover;display:block}
 .art-hero-video{border-radius:var(--r);overflow:hidden;aspect-ratio:9/16;background:var(--surface)}
 .art-hero-video video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
-.art-hero-cap{display:grid;grid-template-columns:16fr 9fr;gap:24px;font-size:12px;color:var(--secondary);margin-bottom:8px}
+.art-hero-cap{font-size:12px;line-height:1.5;color:var(--secondary);margin:10px 0 8px}
+.art-tracks{list-style:none;counter-reset:t;margin:22px 0 0;padding:0;max-width:60ch}
+.art-tracks li{counter-increment:t;position:relative;padding:14px 0 14px 34px;border-top:1px solid var(--border);font-size:14px;line-height:1.6;color:var(--secondary)}
+.art-tracks li::before{content:counter(t);position:absolute;left:0;top:15px;font-size:13px;font-weight:600}
+.art-tracks strong{display:block;font-size:16px;font-weight:600;color:var(--text)}
 .art-stats{grid-template-columns:repeat(4,1fr)}
-.art-songs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 22px;margin-top:28px}
+/* five songs: three on the first row, two centred on the second */
+.art-songs{display:grid;grid-template-columns:repeat(6,1fr);gap:26px 22px;margin-top:28px}
+.art-song{grid-column:span 2}
+.art-song:nth-child(4){grid-column:2/span 2}
 .art-song-img{aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:var(--surface);transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s}
 .art-song-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
 .art-song-ar{margin-top:14px;font-size:24px;font-weight:700;line-height:1.3;color:var(--text);text-align:left}
@@ -1446,12 +1451,13 @@ body{
 .art-listen{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 @media(max-width:760px){
   .art-hero{grid-template-columns:1fr}
-  .art-hero-cap{display:none}
-  .art-hero-video{max-width:340px;margin:0 auto;width:100%}
+  .art-hero > div:last-child{max-width:340px;margin:0 auto;width:100%}
   .art-stats{grid-template-columns:repeat(2,1fr)}
   .art-stats .dsf-stat:nth-child(2){border-right:none}
   .art-stats .dsf-stat:nth-child(-n+2){border-bottom:1px solid var(--border)}
-  .art-songs{grid-template-columns:repeat(2,1fr);gap:22px 14px}
+  .art-songs{grid-template-columns:repeat(4,1fr);gap:22px 14px}
+  .art-song:nth-child(4){grid-column:span 2}
+  .art-song:nth-child(5){grid-column:2/span 2}
   .art-song-ar{font-size:20px}
   .art-step{grid-template-columns:44px 1fr;gap:12px}
 }
@@ -1476,3 +1482,19 @@ body{
 .home-sel .tile-body{padding-top:90px;background:linear-gradient(to top,rgba(0,0,0,.94) 0%,rgba(0,0,0,.72) 55%,transparent 100%)}
 .home-sel-title{margin:64px 0 24px}
 .home-sel{margin-bottom:64px}
+
+/* ── THE ART: EP cover, the five song covers come out from behind it on hover / tap ── */
+.fan{position:relative;display:block;width:100%;aspect-ratio:1/1;padding:0;border:0;border-radius:var(--r);overflow:hidden;background:var(--surface);font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;container-type:inline-size}
+.fan:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+.fan img{display:block;width:100%;height:100%;object-fit:cover}
+.fan .fan-glow{position:absolute;inset:-12%;width:124%;height:124%;filter:blur(38px) brightness(.38) saturate(1.2)}
+.fan-ep{position:absolute;inset:0;z-index:2;overflow:hidden;border-radius:var(--r);transition:transform .7s cubic-bezier(.22,.8,.26,1),border-radius .7s,box-shadow .7s}
+/* one song every 72 degrees, starting at the top and going clockwise */
+.fan-song{--a:calc(var(--i)*72deg - 90deg);--r1:4deg;--dy:1.5cqw;position:absolute;z-index:1;left:35%;top:35%;width:30%;height:30%;border-radius:12px;overflow:hidden;opacity:0;box-shadow:0 14px 34px rgba(0,0,0,.55);transform:scale(.7);transition:transform .6s cubic-bezier(.22,.8,.26,1),opacity .25s .3s}
+.fan-song:nth-of-type(odd){--r1:-4deg}
+.fan-song:nth-of-type(4),.fan-song:nth-of-type(5){--dy:4cqw}
+.fan.open .fan-ep{transform:translateY(-1%) scale(.32);border-radius:44px;box-shadow:0 40px 90px rgba(0,0,0,.7)}
+.fan.open .fan-song{opacity:1;transform:translate(calc(cos(var(--a))*34cqw),calc(sin(var(--a))*34cqw + var(--dy))) rotate(var(--r1));transition:transform .75s cubic-bezier(.2,1.1,.3,1) calc(var(--i)*70ms + 80ms),opacity .2s calc(var(--i)*70ms + 80ms)}
+.fan-hint{position:absolute;z-index:3;left:50%;top:18px;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:600;line-height:1;color:#fff;background:rgba(0,0,0,.55);padding:10px 14px;border-radius:980px;transition:opacity .25s}
+.fan.open .fan-hint,.fan-hint:empty{opacity:0}
+@media(prefers-reduced-motion:reduce){.fan *{transition-duration:.01s!important;transition-delay:0s!important}}

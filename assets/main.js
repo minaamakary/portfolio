@@ -880,3 +880,16 @@ document.querySelectorAll('.bc-post').forEach(b => b.addEventListener('click', (
     body.querySelector('.lb-caption').after(p);
   }
 }));
+
+// ── The Art: EP cover opens into the five song covers (hover, or tap on touch screens) ──
+document.querySelectorAll('.fan').forEach(fan => {
+  const set = open => { fan.classList.toggle('open', open); fan.setAttribute('aria-expanded', open); };
+  const hint = fan.querySelector('.fan-hint');
+  hint.textContent = window.matchMedia('(hover: hover)').matches ? hint.dataset.hover : hint.dataset.tap;
+  let mouse = false;
+  fan.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') set(true); });
+  fan.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') set(false); });
+  fan.addEventListener('pointerdown', e => { mouse = e.pointerType === 'mouse'; });
+  // A mouse click changes nothing (hover already did it); taps and the keyboard toggle
+  fan.addEventListener('click', e => { if (e.detail && mouse) return; set(!fan.classList.contains('open')); });
+});
