@@ -1511,3 +1511,6 @@ body{
 .lb-yt .lb-caption:empty{display:none}
 .lb-yt .lb-tags a{color:var(--link);text-decoration:none}
 .lb-yt .lb-close{top:auto;bottom:22px;right:20px}   /* keep it off YouTube's own buttons */
+.art-sound{margin-top:18px;padding:9px 16px;border-radius:980px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.art-sound[aria-pressed="true"]{background:var(--text);color:#000}
+.art-sound:focus-visible{outline:2px solid var(--link);outline-offset:3px}

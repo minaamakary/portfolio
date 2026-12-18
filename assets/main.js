@@ -896,13 +896,56 @@ document.querySelectorAll('.fan').forEach(fan => {
 });
 
 // ── The Art: song covers play a silent clip on hover; a click opens the full YouTube video ──
+// Browsers only allow sound after a click, so the sound button switches the songs on for hover.
+const artSound = (() => {
+  const btn = document.querySelector('.art-sound');
+  if (!btn || !window.AudioContext || !window.matchMedia('(hover: hover)').matches) return { play() {}, stop() {} };
+  let ctx = null, on = false, current = null, wanted = null;
+  const songs = {};
+  const load = url => songs[url] ||= fetch(url).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).catch(() => { delete songs[url]; });
+  const stop = () => {
+    wanted = null;
+    if (!current) return;
+    const { src, gain } = current; current = null;
+    gain.gain.setTargetAtTime(0, ctx.currentTime, .12);   // quick fade instead of a hard cut
+    src.stop(ctx.currentTime + .7);
+  };
+  const play = async clip => {
+    if (!on) return;
+    const url = clip.dataset.audio;
+    stop(); wanted = url;
+    const buffer = await load(url);
+    if (!buffer || wanted !== url || !on) return;         // already moved to another cover
+    const src = ctx.createBufferSource(), gain = ctx.createGain();
+    src.buffer = buffer; src.loop = true;
+    src.connect(gain).connect(ctx.destination);
+    src.start(0, clip.currentTime % buffer.duration);     // same moment as the picture
+    current = { src, gain };
+  };
+  btn.hidden = false;
+  btn.addEventListener('click', () => {
+    on = !on;
+    ctx ||= new AudioContext();
+    ctx.resume();
+    btn.setAttribute('aria-pressed', on);
+    btn.textContent = on ? '🔊 Sound on: hover a cover' : '🔇 Turn sound on';
+    if (on) document.querySelectorAll('.art-song-img video').forEach(v => load(v.dataset.audio));
+    else stop();
+  });
+  return { play, stop };
+})();
 document.querySelectorAll('.art-song-img[data-yt]').forEach(card => {
   const clip = card.querySelector('video');
   if (window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
     card.addEventListener('mouseenter', () => {
-      clip.play().then(() => { if (card.matches(':hover')) card.classList.add('playing'); else clip.pause(); }).catch(() => {});
+      clip.play().then(() => {
+        if (!card.matches(':hover')) return clip.pause();
+        card.classList.add('playing');
+        artSound.play(clip);
+      }).catch(() => {});
     });
     card.addEventListener('mouseleave', () => {
+      artSound.stop();
       card.classList.remove('playing');
       clip.pause();
       clip.currentTime = 0;
@@ -910,6 +953,7 @@ document.querySelectorAll('.art-song-img[data-yt]').forEach(card => {
   }
   card.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // let people open YouTube in a new tab
+    artSound.stop();
     e.preventDefault();
     const overlay = document.getElementById('lb-overlay');
     overlay.classList.add('lb-yt');
