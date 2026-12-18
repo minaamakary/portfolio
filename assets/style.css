@@ -1511,3 +1511,7 @@ body{
 .lb-yt .lb-caption:empty{display:none}
 .lb-yt .lb-tags a{color:var(--link);text-decoration:none}
 .lb-yt .lb-close{top:auto;bottom:22px;right:20px}   /* keep it off YouTube's own buttons */
+.art-song-full{display:none;position:absolute;right:10px;bottom:10px;align-items:center;height:38px;padding:0 13px;border-radius:980px;font-size:12px;font-weight:600;color:#000;background:#fff}
+@media (hover:none){.art-song-img.playing .art-song-full{display:flex}}
+.art-song-img.loading .art-song-play{animation:artWait .7s ease-in-out infinite alternate}
+@keyframes artWait{to{opacity:.35}}

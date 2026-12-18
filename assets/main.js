@@ -895,7 +895,10 @@ document.querySelectorAll('.fan').forEach(fan => {
   fan.addEventListener('click', e => { if (e.detail && mouse) return; set(!fan.classList.contains('open')); });
 });
 
-// ── The Art: song covers play a silent clip on hover; a click opens the full YouTube video ──
+// ── The Art: song covers ─────────────────────────────────────────────
+// Mouse: hover plays the clip, a click opens the full YouTube video in a pop-up.
+// Touch: a tap plays the clip with sound inside the cover (YouTube's player is slow to
+// load on phones), a second tap stops it, and "Full video" goes to YouTube.
 // Sound is always on. Browsers stay silent until the visitor has clicked somewhere
 // (opening this page from the menu counts in Chrome), then every hover plays its song.
 const artSound = (() => {
@@ -932,6 +935,16 @@ const artSound = (() => {
   ['pointerdown', 'keydown'].forEach(t => document.addEventListener(t, wake));
   return { play, stop };
 })();
+function artSongStop(card) {
+  const clip = card.querySelector('video');
+  card.classList.remove('playing', 'loading');
+  card.querySelector('.art-song-play').textContent = '▶';
+  clip.pause();
+  clip.currentTime = 0;
+}
+const artSongOff = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting && e.target.matches('.tapped')) { e.target.classList.remove('tapped'); artSongStop(e.target); }
+}));
 document.querySelectorAll('.art-song-img[data-yt]').forEach(card => {
   const clip = card.querySelector('video');
   if (window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
@@ -948,6 +961,25 @@ document.querySelectorAll('.art-song-img[data-yt]').forEach(card => {
       clip.pause();
       clip.currentTime = 0;
     });
+  }
+  if (window.matchMedia('(hover: none)').matches) {
+    artSongOff.observe(card);                             // scrolled away: stop the song
+    card.addEventListener('click', e => {
+      if (e.target.closest('.art-song-full')) return artSongStop(card);   // the link itself opens YouTube
+      e.preventDefault();
+      const wasOn = card.matches('.tapped');
+      document.querySelectorAll('.art-song-img.tapped').forEach(c => { c.classList.remove('tapped'); artSongStop(c); });
+      if (wasOn) return;
+      card.classList.add('tapped', 'loading');
+      clip.muted = false;
+      clip.play().then(() => {
+        if (!card.matches('.tapped')) return clip.pause();
+        card.classList.remove('loading');
+        card.classList.add('playing');
+        card.querySelector('.art-song-play').textContent = '❚❚';
+      }).catch(() => { card.classList.remove('tapped'); artSongStop(card); });
+    });
+    return;
   }
   card.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // let people open YouTube in a new tab
