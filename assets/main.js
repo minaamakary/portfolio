@@ -269,6 +269,7 @@ function lbClose(e) {
   document.body.style.overflow = '';
   const vid = overlay.querySelector('video');
   if (vid) vid.pause();
+  overlay.querySelector('iframe')?.remove();   // stops the YouTube player
 }
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') lbClose();
@@ -892,4 +893,31 @@ document.querySelectorAll('.fan').forEach(fan => {
   fan.addEventListener('pointerdown', e => { mouse = e.pointerType === 'mouse'; });
   // A mouse click changes nothing (hover already did it); taps and the keyboard toggle
   fan.addEventListener('click', e => { if (e.detail && mouse) return; set(!fan.classList.contains('open')); });
+});
+
+// ── The Art: song covers play a silent clip on hover; a click opens the full YouTube video ──
+document.querySelectorAll('.art-song-img[data-yt]').forEach(card => {
+  const clip = card.querySelector('video');
+  if (window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    card.addEventListener('mouseenter', () => {
+      clip.play().then(() => { if (card.matches(':hover')) card.classList.add('playing'); else clip.pause(); }).catch(() => {});
+    });
+    card.addEventListener('mouseleave', () => {
+      card.classList.remove('playing');
+      clip.pause();
+      clip.currentTime = 0;
+    });
+  }
+  card.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // let people open YouTube in a new tab
+    e.preventDefault();
+    const overlay = document.getElementById('lb-overlay');
+    overlay.classList.add('lb-yt');
+    document.getElementById('lb-eye').textContent = 'Official animated video';
+    document.getElementById('lb-title').textContent = card.dataset.title;
+    document.getElementById('lb-media').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${card.dataset.yt}?autoplay=1&rel=0&playsinline=1" title="${card.dataset.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    document.getElementById('lb-tags').innerHTML = `<a href="${card.href}" target="_blank" rel="noopener">Open on YouTube →</a>`;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
 });

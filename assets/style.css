@@ -1432,7 +1432,7 @@ body{
 .art-songs{display:grid;grid-template-columns:repeat(6,1fr);gap:26px 22px;margin-top:28px}
 .art-song{grid-column:span 2}
 .art-song:nth-child(4){grid-column:2/span 2}
-.art-song-img{aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:var(--surface);transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s}
+.art-song-img{position:relative;display:block;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:var(--surface);transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s}
 .art-song-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
 .art-song-ar{margin-top:14px;font-size:24px;font-weight:700;line-height:1.3;color:var(--text);text-align:left}
 .art-song-en{margin-top:2px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--secondary)}
@@ -1498,3 +1498,16 @@ body{
 .fan-hint{position:absolute;z-index:3;left:50%;top:18px;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:600;line-height:1;color:#fff;background:rgba(0,0,0,.55);padding:10px 14px;border-radius:980px;transition:opacity .25s}
 .fan.open .fan-hint,.fan-hint:empty{opacity:0}
 @media(prefers-reduced-motion:reduce){.fan *{transition-duration:.01s!important;transition-delay:0s!important}}
+
+/* ── THE ART: song covers move on hover, click opens YouTube ── */
+.art-song-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.art-song-img.playing video{opacity:1}
+.art-song-img:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+.art-song-play{position:absolute;left:12px;bottom:12px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding-left:2px;font-size:12px;color:#fff;background:rgba(0,0,0,.6)}
+.lb-yt .lb-box{grid-template-columns:1fr;width:min(960px,94vw);max-width:none}
+.lb-yt .lb-media{aspect-ratio:16/9;min-height:0;background:#000;border-radius:var(--r) var(--r) 0 0}
+.lb-yt .lb-media iframe{width:100%;height:100%;border:0;display:block}
+.lb-yt .lb-body{padding:18px 22px 22px}
+.lb-yt .lb-caption:empty{display:none}
+.lb-yt .lb-tags a{color:var(--link);text-decoration:none}
+.lb-yt .lb-close{top:auto;bottom:22px;right:20px}   /* keep it off YouTube's own buttons */
