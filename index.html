@@ -94,8 +94,7 @@
 
 <!-- ████████████████████████████████████████████
      HOME PAGE
-     Apple TV layout: big heading + featured block
-     + section label + 3-col grid
+     Headline + The Art feature + four work tiles
 ████████████████████████████████████████████ -->
 <div class="page active" id="page-home">
   <div class="page-hero">
@@ -104,301 +103,30 @@
   </div>
 
   <div class="wrap">
-    <!-- Newsroom Carousel -->
-    <div class="nr-carousel-wrap">
-      <div class="nr-carousel" id="nr-carousel">
-
-        <!-- Slide 1: DSF - Campaigns -->
-        <div class="nr-slide active" id="nr-slide-0" role="link" tabindex="0" onclick="goTo('dsf.html')" style="cursor:pointer">
-          <img src="DSF landing banner_hero_bag.webp" class="nr-img" alt="Dubai Shopping Festival"/>
-          <div class="nr-grad"></div>
-          <div class="nr-body">
-            <div class="nr-eye">Campaign · Dubai Tourism · 2020–2021</div>
-            <div class="nr-title">150+ Influencers · 92.6M Engagements · 20 Venues</div>
-          </div>
-        </div>
-
-        <!-- Slide 2: Cosmotel - Campaigns -->
-        <div class="nr-slide" id="nr-slide-1" role="link" tabindex="0" onclick="goTo('cosmotel.html')" style="cursor:pointer">
-          <img src="cosmotel2021.webp" class="nr-img" alt="Cosmotel 2021"/>
-          <div class="nr-grad"></div>
-          <div class="nr-body">
-            <div class="nr-eye">Campaign · Majid Al Futtaim</div>
-            <div class="nr-title">Cosmotel 2021 - City Centre Mirdif</div>
-          </div>
-        </div>
-
-        <!-- Slide 3: Irish Village - Campaigns -->
-        <div class="nr-slide" id="nr-slide-2" role="link" tabindex="0" onclick="goTo('irish-village.html')" style="cursor:pointer">
-          <img loading="lazy" src="iv_01.webp" class="nr-img" alt="The Irish Village"/>
-          <div class="nr-grad"></div>
-          <div class="nr-body">
-            <div class="nr-eye">Campaign · The Irish Village · Dubai</div>
-            <div class="nr-title">The IV Campaign - Social-First Brand Content</div>
-          </div>
-        </div>
-
-        <!-- Slide 4: VOX Competition - Entertainment -->
-        <div class="nr-slide" id="nr-slide-3" role="link" tabindex="0" onclick="goTo('entertainment.html')" style="cursor:pointer">
-          <img loading="lazy" src="vox_competition_banner.webp" class="nr-img" alt="VOX Cinemas"/>
-          <div class="nr-grad"></div>
-          <div class="nr-body">
-            <div class="nr-eye">Entertainment · VOX Cinemas</div>
-            <div class="nr-title">Competition Alert - Win Movie Tickets</div>
-          </div>
-        </div>
-
-        <!-- Slide 5: Ladurée - F&B -->
-        <div class="nr-slide" id="nr-slide-4" role="link" tabindex="0" onclick="goTo('fnb-brands.html')" style="cursor:pointer">
-          <img loading="lazy" src="fnb_laduree.webp" class="nr-img" alt="Ladurée"/>
-          <div class="nr-grad"></div>
-          <div class="nr-body">
-            <div class="nr-eye">F&amp;B · Ladurée</div>
-            <div class="nr-title">A Weekend Delight - City Centre Malls</div>
-          </div>
-        </div>
-
-        <!-- Slide 6: Shake Shack - F&B -->
-        <div class="nr-slide" id="nr-slide-5" role="link" tabindex="0" onclick="goTo('fnb-brands.html')" style="cursor:pointer">
-          <img loading="lazy" src="fnb_shack.webp" class="nr-img" alt="Shake Shack"/>
-          <div class="nr-grad"></div>
-          <div class="nr-body">
-            <div class="nr-eye">F&amp;B · Shake Shack</div>
-            <div class="nr-title">BBQ Is Back - Saucy New Menu Additions</div>
-          </div>
-        </div>
-
-        <!-- Slide 7: 2XL - Retail -->
-        <div class="nr-slide" id="nr-slide-6" role="link" tabindex="0" onclick="goTo('retail-posts.html')" style="cursor:pointer">
-          <img loading="lazy" src="ret_2xl.webp" class="nr-img" alt="2XL Furniture"/>
-          <div class="nr-grad"></div>
-          <div class="nr-body">
-            <div class="nr-eye">Retail &amp; Lifestyle · 2XL</div>
-            <div class="nr-title">Lighten Up Your Space - Soleil Buffet</div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Arrow buttons -->
-      <button class="nr-prev" onclick="nrGo(-1);event.stopPropagation()">‹</button>
-      <button class="nr-next" onclick="nrGo(1);event.stopPropagation()">›</button>
-
-      <!-- Dot indicators -->
-      <div class="nr-dots">
-        <span class="nr-dot active" role="button" tabindex="0" aria-label="Show story 1" onclick="nrJump(0);event.stopPropagation()"></span>
-        <span class="nr-dot" role="button" tabindex="0" aria-label="Show story 2" onclick="nrJump(1);event.stopPropagation()"></span>
-        <span class="nr-dot" role="button" tabindex="0" aria-label="Show story 3" onclick="nrJump(2);event.stopPropagation()"></span>
-        <span class="nr-dot" role="button" tabindex="0" aria-label="Show story 4" onclick="nrJump(3);event.stopPropagation()"></span>
-        <span class="nr-dot" role="button" tabindex="0" aria-label="Show story 5" onclick="nrJump(4);event.stopPropagation()"></span>
-        <span class="nr-dot" role="button" tabindex="0" aria-label="Show story 6" onclick="nrJump(5);event.stopPropagation()"></span>
-        <span class="nr-dot" role="button" tabindex="0" aria-label="Show story 7" onclick="nrJump(6);event.stopPropagation()"></span>
-      </div>
-
-      <!-- Progress bar -->
-      <div class="nr-progress"><div class="nr-progress-bar" id="nr-bar"></div></div>
+    <a class="home-art" href="the-art.html">
+      <div class="home-art-img"><img src="art_shayef_amal.webp" alt="Shayef Amal cover art"/></div>
+      <div class="home-art-body"><div class="tile-eye">Featured · Makary · 2026</div><div class="home-art-title">The Art</div>
+      <div class="tile-line">Five songs in Egyptian Arabic, one visual world, and a release built like a client launch.</div><span class="tile-cta">View case study →</span></div>
+    </a>
+    <h2 class="bc-ind-title home-sel-title">Selected work</h2>
+    <div class="tiles home-sel">
+      <a class="tile" href="dsf.html">
+        <img src="dsf_fenty.webp" alt="" loading="lazy"/>
+        <div class="tile-body"><div class="tile-eye">Dubai Tourism · 2020–2021</div><div class="tile-title">Dubai Shopping Festival</div><div class="tile-line">150+ influencers, 20 venues, one city-wide festival.</div><span class="tile-cta">View case study →</span></div>
+      </a>
+      <a class="tile" href="cosmotel.html">
+        <img src="cosmotel2021.webp" alt="" loading="lazy"/>
+        <div class="tile-body"><div class="tile-eye">Majid Al Futtaim · 2021</div><div class="tile-title">Cosmotel 2021</div><div class="tile-line">Cosmopolitan's beauty hotel, brought to life at City Centre Mirdif.</div><span class="tile-cta">View case study →</span></div>
+      </a>
+      <a class="tile" href="irish-village.html">
+        <img src="posters/iv_17.webp" alt="" loading="lazy"/>
+        <div class="tile-body"><div class="tile-eye">The Irish Village · Dubai</div><div class="tile-title">The IV Campaign</div><div class="tile-line">The venue's initials became the brand voice.</div><span class="tile-cta">View case study →</span></div>
+      </a>
+      <a class="tile" href="brand-content.html">
+        <img src="fnb_paul.webp" alt="" loading="lazy"/>
+        <div class="tile-body"><div class="tile-eye">Hisense · Majid Al Futtaim · VOX Cinemas</div><div class="tile-title">Brand Content</div><div class="tile-line">Always-on social content for brands across the region.</div><span class="tile-cta">See all posts →</span></div>
+      </a>
     </div>
-
-    <!-- ── Section Rows ── -->
-    <div class="home-rows">
-
-      <!-- Campaigns -->
-      <div class="home-section-row">
-        <div class="home-row-header">
-          <div>
-            <div class="home-row-eye">Campaigns</div>
-            <div class="home-row-title">Strategy, content, and activation - built for iconic brands across the region.</div>
-          </div>
-          <a href="campaigns.html" class="home-row-link">View all →</a>
-        </div>
-        <div class="hgal hgal--cards" aria-label="Campaigns gallery">
-      <div class="hgal-track">
-          <a class="scard no-lb hgal-item hgal-item--square" href="dsf.html">
-            <div class="scard-vis hgal-media" style="aspect-ratio:1/1;overflow:hidden">
-              <img loading="lazy" src="dsf_fenty.webp" alt="Dubai Shopping Festival" style="width:100%;height:100%;object-fit:cover;display:block"/>
-            </div>
-            <div class="scard-body">
-              <div class="scard-eye">Campaign · Dubai Tourism · 2020–2021</div>
-              <div class="scard-title">Dubai Shopping Festival</div>
-              <div class="scard-desc">150+ influencers, 92.6M engagements, 20 venues citywide.</div>
-            </div>
-          </a>
-          <a class="scard no-lb hgal-item hgal-item--square" href="cosmotel.html">
-            <div class="scard-vis hgal-media" style="aspect-ratio:1/1;overflow:hidden">
-              <img loading="lazy" src="cosmotel2021.webp" alt="Cosmotel 2021" style="width:100%;height:100%;object-fit:cover;display:block"/>
-            </div>
-            <div class="scard-body">
-              <div class="scard-eye">Campaign · Majid Al Futtaim · 2021</div>
-              <div class="scard-title">Cosmotel 2021</div>
-              <div class="scard-desc">A beauty wonderland - 10-post Instagram campaign at City Centre Mirdif.</div>
-            </div>
-          </a>
-          <a class="scard no-lb hgal-item hgal-item--square" href="irish-village.html">
-            <div class="scard-vis hgal-media" style="aspect-ratio:1/1;overflow:hidden">
-              <img loading="lazy" src="iv_01.webp" alt="The Irish Village" style="width:100%;height:100%;object-fit:cover;display:block"/>
-            </div>
-            <div class="scard-body">
-              <div class="scard-eye">Campaign · The Irish Village</div>
-              <div class="scard-title">The IV Campaign</div>
-              <div class="scard-desc">Social-first brand campaign - bringing the spirit of IV to feed and story.</div>
-            </div>
-          </a>
-        </div>
-      <div class="hgal-nav">
-        <button class="hgal-btn" data-dir="-1" aria-label="Previous item, Campaigns gallery">‹</button>
-        <button class="hgal-btn" data-dir="1" aria-label="Next item, Campaigns gallery">›</button>
-      </div>
-    </div>
-      </div>
-
-      <!-- Entertainment -->
-      <div class="home-section-row">
-        <div class="home-row-header">
-          <div>
-            <div class="home-row-eye">Entertainment</div>
-            <div class="home-row-title">Copy crafted for the region's biggest cinema brand.</div>
-          </div>
-          <a href="entertainment.html" class="home-row-link">View all →</a>
-        </div>
-        <div class="hgal hgal--cards" aria-label="Entertainment gallery">
-      <div class="hgal-track">
-          <a class="scard no-lb hgal-item hgal-item--square" href="entertainment.html">
-            <div class="scard-vis hgal-media" style="aspect-ratio:1/1;overflow:hidden">
-              <img loading="lazy" src="ent_vox1.webp" alt="VOX Competition" style="width:100%;height:100%;object-fit:cover;display:block"/>
-            </div>
-            <div class="scard-body">
-              <div class="scard-eye">Competition · VOX Cinemas Oman</div>
-              <div class="scard-title">Competition Alert 🚨</div>
-              <div class="scard-desc">Win TWO movie tickets - name the 3 actors who play the Spider-Men.</div>
-            </div>
-          </a>
-          <a class="scard no-lb hgal-item hgal-item--square" href="entertainment.html">
-            <div class="scard-vis hgal-media" style="aspect-ratio:1/1;overflow:hidden">
-              <img loading="lazy" src="ent_vox2.webp" alt="Kickstart Your Weekend" style="width:100%;height:100%;object-fit:cover;display:block"/>
-            </div>
-            <div class="scard-body">
-              <div class="scard-eye">Lifestyle · VOX Cinemas Oman</div>
-              <div class="scard-title">Kickstart Your Weekend</div>
-              <div class="scard-desc">Grab your popcorn - a whole line-up of great blockbusters awaits.</div>
-            </div>
-          </a>
-          <a class="scard no-lb hgal-item hgal-item--square" href="entertainment.html">
-            <div class="scard-vis hgal-media" style="aspect-ratio:1/1;overflow:hidden">
-              <img loading="lazy" src="ent_vox3_1.webp" alt="Bitten by the Movie Bug" style="width:100%;height:100%;object-fit:cover;display:block"/>
-            </div>
-            <div class="scard-body">
-              <div class="scard-eye">Carousel · VOX Cinemas Oman</div>
-              <div class="scard-title">Bitten by the Movie Bug?</div>
-              <div class="scard-desc">Catch the latest blockbuster hits in ultimate comfort.</div>
-            </div>
-          </a>
-        </div>
-      <div class="hgal-nav">
-        <button class="hgal-btn" data-dir="-1" aria-label="Previous item, Entertainment gallery">‹</button>
-        <button class="hgal-btn" data-dir="1" aria-label="Next item, Entertainment gallery">›</button>
-      </div>
-    </div>
-      </div>
-
-      <!-- F&B -->
-      <div class="home-section-row">
-        <div class="home-row-header">
-          <div>
-            <div class="home-row-eye">Food &amp; Beverage</div>
-            <div class="home-row-title">Food content that makes you hungry before you're done scrolling.</div>
-          </div>
-          <a href="brand-content.html#fnb" class="home-row-link">View all →</a>
-        </div>
-        <div class="hgal hgal--cards" aria-label="Food &amp; Beverage gallery">
-      <div class="hgal-track">
-          <a class="scard no-lb hgal-item hgal-item--square" href="chaiwala.html">
-            <div class="scard-vis hgal-media" style="aspect-ratio:1/1;overflow:hidden">
-              <img loading="lazy" src="fnb_chai6.webp" alt="Project Chaiwala" style="width:100%;height:100%;object-fit:cover;display:block"/>
-            </div>
-            <div class="scard-body">
-              <div class="scard-eye">F&amp;B · Project Chaiwala</div>
-              <div class="scard-title">A Whole World of Flavours</div>
-              <div class="scard-desc">Iced chais, matcha soft serves, and comfort bites across UAE &amp; Oman.</div>
-            </div>
-          </a>
-          <a class="scard no-lb hgal-item hgal-item--square" href="fnb-brands.html">
-            <div class="scard-vis hgal-media" style="aspect-ratio:1/1;overflow:hidden">
-              <img loading="lazy" src="fnb_laduree.webp" alt="Ladurée" style="width:100%;height:100%;object-fit:cover;display:block"/>
-            </div>
-            <div class="scard-body">
-              <div class="scard-eye">Patisserie · Ladurée</div>
-              <div class="scard-title">A Weekend Delight</div>
-              <div class="scard-desc">Ladurée's legendary macarons - a weekend well spent.</div>
-            </div>
-          </a>
-          <a class="scard no-lb hgal-item hgal-item--square" href="fnb-brands.html">
-            <div class="scard-vis hgal-media" style="aspect-ratio:1/1;overflow:hidden">
-              <img loading="lazy" src="fnb_shack.webp" alt="Shake Shack" style="width:100%;height:100%;object-fit:cover;display:block"/>
-            </div>
-            <div class="scard-body">
-              <div class="scard-eye">F&amp;B · Shake Shack</div>
-              <div class="scard-title">BBQ Is Back</div>
-              <div class="scard-desc">Saucy new menu additions worth stopping for.</div>
-            </div>
-          </a>
-        </div>
-      <div class="hgal-nav">
-        <button class="hgal-btn" data-dir="-1" aria-label="Previous item, Food &amp; Beverage gallery">‹</button>
-        <button class="hgal-btn" data-dir="1" aria-label="Next item, Food &amp; Beverage gallery">›</button>
-      </div>
-    </div>
-      </div>
-
-      <!-- Retail & Lifestyle -->
-      <div class="home-section-row">
-        <div class="home-row-header">
-          <div>
-            <div class="home-row-eye">Retail &amp; Lifestyle</div>
-            <div class="home-row-title">Content built to turn browsers to buyers.</div>
-          </div>
-          <a href="brand-content.html#retail" class="home-row-link">View all →</a>
-        </div>
-        <div class="hgal hgal--cards" aria-label="Retail &amp; Lifestyle gallery">
-      <div class="hgal-track">
-          <a class="scard no-lb hgal-item hgal-item--square" href="hisense-winter.html">
-            <div class="scard-vis hgal-media" style="aspect-ratio:1/1;overflow:hidden">
-              <img loading="lazy" src="Hisense_WinterisGone.webp" alt="Hisense Winter Has Gone" style="width:100%;height:100%;object-fit:cover;display:block"/>
-            </div>
-            <div class="scard-body">
-              <div class="scard-eye">Electronics · Hisense Middle East</div>
-              <div class="scard-title">Winter Has Gone</div>
-              <div class="scard-desc">Game of Thrones meets UAE summer - reactive content that made a product post feel like a cultural moment.</div>
-            </div>
-          </a>
-          <a class="scard no-lb hgal-item hgal-item--square" href="retail-posts.html">
-            <div class="scard-vis hgal-media" style="aspect-ratio:1/1;overflow:hidden">
-              <img loading="lazy" src="ret_flormar.webp" alt="Flormar" style="width:100%;height:100%;object-fit:cover;display:block"/>
-            </div>
-            <div class="scard-body">
-              <div class="scard-eye">Beauty · Flormar Oman</div>
-              <div class="scard-title">The Perfect Companion</div>
-              <div class="scard-desc">Soft, lightweight texture with trendy colours - a tempting choice.</div>
-            </div>
-          </a>
-          <a class="scard no-lb hgal-item hgal-item--square" href="retail-posts.html">
-            <div class="scard-vis hgal-media" style="aspect-ratio:1/1;overflow:hidden">
-              <img loading="lazy" src="ret_undiz1.webp" alt="Undiz" style="width:100%;height:100%;object-fit:cover;display:block"/>
-            </div>
-            <div class="scard-body">
-              <div class="scard-eye">Fashion · Undiz</div>
-              <div class="scard-title">Fun, Bold, Undiz</div>
-              <div class="scard-desc">Where fashion meets fun - the season's most playful new arrivals.</div>
-            </div>
-          </a>
-        </div>
-      <div class="hgal-nav">
-        <button class="hgal-btn" data-dir="-1" aria-label="Previous item, Retail &amp; Lifestyle gallery">‹</button>
-        <button class="hgal-btn" data-dir="1" aria-label="Next item, Retail &amp; Lifestyle gallery">›</button>
-      </div>
-    </div>
-      </div>
-
-    </div><!-- /.home-rows -->
 
     <!-- ── HOME CTA STRIP ── -->
     <div style="border:1px solid var(--border);border-radius:var(--r);padding:36px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;background:var(--surface);margin-bottom:80px">

@@ -335,15 +335,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!playBtn) return; // not an interactive card
 
     let playing = false;
-    // Seek to a good thumbnail frame whenever metadata loads. The lazy
-    // loader below calls load() again, which resets the video to frame 0.
-    video.addEventListener('loadedmetadata', () => {
-      if (!playing && video.duration && isFinite(video.duration)) {
-        const customSeek = video.getAttribute('data-seek');
-        video.currentTime = customSeek ? parseFloat(customSeek) : video.duration * 0.4;
-      }
-    });
-    video.load();
+    // The poster image is the thumbnail, so nothing downloads until the
+    // card is on screen (see the lazy loader below) or someone plays it.
 
     function startPlay() {
       if (isTouch) {
@@ -415,24 +408,17 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 // ── Lazy-load videos when they scroll into view ──────────────────
+// On screen: fetch just the metadata so play starts quickly. The video
+// itself downloads only when it is played.
 (function() {
-  if (!('IntersectionObserver' in window)) {
-    // Fallback: just set preload=metadata on all videos
-    document.querySelectorAll('video[preload="none"]').forEach(v => {
-      v.preload = 'metadata'; v.load();
-    });
-    return;
-  }
+  if (!('IntersectionObserver' in window)) return;
   const vo = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      const v = entry.target;
-      if (entry.isIntersecting && v.preload !== 'auto') {
-        v.preload = 'auto';
-        v.load();
-        vo.unobserve(v);
-      }
+      if (!entry.isIntersecting) return;
+      entry.target.preload = 'metadata';
+      vo.unobserve(entry.target);
     });
-  }, { rootMargin: '600px' });
+  });
 
   document.querySelectorAll('video[preload="none"]').forEach(v => vo.observe(v));
 })();
