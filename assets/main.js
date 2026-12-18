@@ -896,42 +896,40 @@ document.querySelectorAll('.fan').forEach(fan => {
 });
 
 // ── The Art: song covers play a silent clip on hover; a click opens the full YouTube video ──
-// Browsers only allow sound after a click, so the sound button switches the songs on for hover.
+// Sound is always on. Browsers stay silent until the visitor has clicked somewhere
+// (opening this page from the menu counts in Chrome), then every hover plays its song.
 const artSound = (() => {
-  const btn = document.querySelector('.art-sound');
-  if (!btn || !window.AudioContext || !window.matchMedia('(hover: hover)').matches) return { play() {}, stop() {} };
-  let ctx = null, on = false, current = null, wanted = null;
+  if (!window.AudioContext || !document.querySelector('.art-song-img[data-yt]') || !window.matchMedia('(hover: hover)').matches) return { play() {}, stop() {} };
+  let ctx = null, current = null, wanted = null;
   const songs = {};
-  const load = url => songs[url] ||= fetch(url).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).catch(() => { delete songs[url]; });
-  const stop = () => {
-    wanted = null;
-    if (!current) return;
-    const { src, gain } = current; current = null;
-    gain.gain.setTargetAtTime(0, ctx.currentTime, .12);   // quick fade instead of a hard cut
-    src.stop(ctx.currentTime + .7);
+  const wake = () => {
+    if (!ctx) { ctx = new AudioContext(); ctx.onstatechange = start; }
+    if (ctx.state !== 'running') ctx.resume();
   };
-  const play = async clip => {
-    if (!on) return;
-    const url = clip.dataset.audio;
-    stop(); wanted = url;
-    const buffer = await load(url);
-    if (!buffer || wanted !== url || !on) return;         // already moved to another cover
+  const load = url => songs[url] ||= fetch(url).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).catch(() => { delete songs[url]; });
+  const start = async () => {
+    const clip = wanted;
+    if (!clip) return;
+    const buffer = await load(clip.dataset.audio);
+    if (!buffer || wanted !== clip || current || ctx.state !== 'running') return;   // moved on, or still blocked
     const src = ctx.createBufferSource(), gain = ctx.createGain();
     src.buffer = buffer; src.loop = true;
+    gain.gain.setValueAtTime(0, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(.7, ctx.currentTime + .4);
     src.connect(gain).connect(ctx.destination);
     src.start(0, clip.currentTime % buffer.duration);     // same moment as the picture
     current = { src, gain };
   };
-  btn.hidden = false;
-  btn.addEventListener('click', () => {
-    on = !on;
-    ctx ||= new AudioContext();
-    ctx.resume();
-    btn.setAttribute('aria-pressed', on);
-    btn.textContent = on ? '🔊 Sound on: hover a cover' : '🔇 Turn sound on';
-    if (on) document.querySelectorAll('.art-song-img video').forEach(v => load(v.dataset.audio));
-    else stop();
-  });
+  const stop = () => {
+    wanted = null;
+    if (!current) return;
+    const { src, gain } = current; current = null;
+    gain.gain.cancelScheduledValues(ctx.currentTime);
+    gain.gain.setTargetAtTime(0, ctx.currentTime, .12);   // quick fade instead of a hard cut
+    src.stop(ctx.currentTime + .7);
+  };
+  const play = clip => { stop(); wanted = clip; wake(); start(); };
+  ['pointerdown', 'keydown'].forEach(t => document.addEventListener(t, wake));
   return { play, stop };
 })();
 document.querySelectorAll('.art-song-img[data-yt]').forEach(card => {
